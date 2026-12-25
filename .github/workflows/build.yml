@@ -33,6 +33,10 @@ jobs:
           curl -fL --retry 3 "$FFMPEG/ffmpeg-n9.1-latest-linux64-gpl-shared-9.1.tar.xz" | tar -xJ --strip-components=1 -C ffmpeg
           rm -rf ffmpeg/include ffmpeg/doc ffmpeg/man ffmpeg/lib/pkgconfig ffmpeg/bin/ffplay
           cp -a dist/video-compressor/. AppDir/
+          # These must come from the user's system, or fonts and graphics drivers can break
+          for lib in fontconfig freetype expat harfbuzz stdc++ gcc_s z X11 X11-xcb gbm drm; do
+            rm -f AppDir/_internal/lib$lib.so.*
+          done
           cp -a ffmpeg AppDir/_internal/ffmpeg
           cp icon.png AppDir/video-compressor.png
           cp LICENSE AppDir/
