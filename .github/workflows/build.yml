@@ -70,7 +70,7 @@ jobs:
         run: |
           pip install PySide6-Essentials pyinstaller
           curl -fL --retry 3 -o ffmpeg.zip "$FFMPEG/ffmpeg-n9.1-latest-win64-gpl-shared-9.1.zip"
-          unzip -q ffmpeg.zip
+          python -m zipfile -e ffmpeg.zip .
           mkdir -p ffmpeg/bin
           mv ffmpeg-n9.1-*/bin/*.dll ffmpeg-n9.1-*/bin/ffmpeg.exe ffmpeg-n9.1-*/bin/ffprobe.exe ffmpeg/bin/
           pyinstaller --noconfirm --onefile --windowed --name Video-Compressor --icon icon.ico \
